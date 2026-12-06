@@ -14,6 +14,13 @@ from dotenv import load_dotenv
 load_dotenv()
 genai.configure(api_key=os.getenv("GOOGLE_API_KEY"))
 
+def get_embeddings():
+    embeddings = GoogleGenerativeAIEmbeddings(
+        model="gemini-embedding-001",
+        api_key=GOOGLE_API_KEY
+    )
+    return embeddings
+
 def get_pdf_text(pdf_docs):
     text = ""
     for pdf in pdf_docs:
