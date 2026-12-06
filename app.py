@@ -73,17 +73,35 @@ def get_conversational_chain():
     chain = load_qa_chain(model, chain_type="stuff", prompt=prompt)
     return chain
 
+
 def user_input(user_question):
-    embeddings = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
-    allow_dangerous_deserialization = True
-    new_db = FAISS.load_local("faiss_index", embeddings, allow_dangerous_deserialization=True)
+
+    if not os.path.exists("faiss_index/index.faiss"):
+        st.warning("Please upload and process your PDF files first!")
+        return
+
+    embeddings = get_embeddings()
+
+    new_db = FAISS.load_local(
+        "faiss_index",
+        embeddings,
+        allow_dangerous_deserialization=True
+    )
+
     docs = new_db.similarity_search(user_question)
 
     chain = get_conversational_chain()
+
     response = chain(
-        {"input_documents": docs, "question": user_question},
+        {
+            "input_documents": docs,
+            "question": user_question
+        },
         return_only_outputs=True
     )
+
+    st.write("Reply:", response["output_text"])
+
 
     print(response)
     st.write("Reply: ", response["output_text"])
