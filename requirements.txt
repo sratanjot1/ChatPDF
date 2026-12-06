@@ -7,3 +7,6 @@ faiss-cpu
 langchain_google_genai
 langchain_community
 langchain-text-splitters
+langchain-classic
+langchain-core
+langchain-text-splitters
