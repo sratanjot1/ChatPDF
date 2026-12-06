@@ -48,7 +48,7 @@ def get_vector_store(text_chunks):
     if not text_chunks:
         raise ValueError("No text chunks available for embedding.")
     
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
+    embeddings = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
     try:
         vector_store = FAISS.from_texts(text_chunks, embedding=embeddings)
     except Exception as e:
@@ -74,7 +74,7 @@ def get_conversational_chain():
     return chain
 
 def user_input(user_question):
-    embeddings = GoogleGenerativeAIEmbeddings(model="models/embedding-001")
+    embeddings = GoogleGenerativeAIEmbeddings(model="gemini-embedding-001")
     allow_dangerous_deserialization = True
     new_db = FAISS.load_local("faiss_index", embeddings, allow_dangerous_deserialization=True)
     docs = new_db.similarity_search(user_question)
